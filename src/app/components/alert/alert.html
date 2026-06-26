@@ -1,0 +1,13 @@
+<div [class]="alertClasses()" role="alert">
+  @if (dismissible()) {
+    <button
+      type="button"
+      class="alert-close-button"
+      aria-label="Close"
+      (click)="dismissed.emit()"
+    >
+      <fa-icon [icon]="faXmark" />
+    </button>
+  }
+  <ng-content />
+</div>

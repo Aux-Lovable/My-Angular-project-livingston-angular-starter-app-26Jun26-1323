@@ -1,0 +1,12 @@
+<kendo-grid [data]="gridData" [pageSize]="10" [pageable]="true">
+  <kendo-grid-column field="entryNo" title="Entry No" />
+  <kendo-grid-column field="cargoControlNo" title="Cargo Control No" />
+  <kendo-grid-column field="status" title="Status">
+    <ng-template kendoGridCellTemplate let-dataItem>
+      <app-pill-badge [variant]="statusVariant[dataItem.status]">
+        {{ dataItem.status }}
+      </app-pill-badge>
+    </ng-template>
+  </kendo-grid-column>
+  <kendo-grid-column field="currentMilestone" title="Current Milestone" />
+</kendo-grid>

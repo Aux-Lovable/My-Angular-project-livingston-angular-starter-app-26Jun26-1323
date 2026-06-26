@@ -1,0 +1,55 @@
+<div class="container-fluid px-4 py-4">
+  @if (showAlert()) {
+    <app-alert
+      class="mb-2"
+      variant="success"
+      [dismissible]="true"
+      (dismissed)="showAlert.set(false)"
+    >
+      <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
+        <div class="flex-grow-1">
+          <div class="fw-bold">New Release Coming Soon!</div>
+          <div>
+            There will be a new release of the Livingston Design System soon. Please check the
+            release notes for more information.
+          </div>
+        </div>
+        <app-alert-button variant="success" size="sm" (clicked)="showAlert.set(false)">
+          Got it
+        </app-alert-button>
+      </div>
+    </app-alert>
+  }
+
+  <div class="row mb-4">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h4 class="card-title mb-1">Welcome</h4>
+          <p class="text-muted mb-4">Angular 22 · ng-bootstrap · Livingston DDS</p>
+          <p class="card-text mb-4">
+            This is your Angular starter app. Add your pages, components, and Kendo grids from here.
+          </p>
+          <button class="btn btn-primary" (click)="open(infoModal)">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-clearances-grid />
+</div>
+
+<!-- Modal template -->
+<ng-template #infoModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">About this app</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <p>Built with Angular 22, ng-bootstrap, and the Livingston Design System.</p>
+    <p class="mb-0 text-muted">Kendo Grid coming soon.</p>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-secondary" (click)="modal.close()">Close</button>
+  </div>
+</ng-template>
